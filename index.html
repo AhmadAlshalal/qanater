@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>متابعة القناطر</title>
+<meta name="theme-color" content="#0f4c3a">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="القناطر">
+<style>
+:root{--bg:#e8ebec;--card:#fff;--ink:#1d2528;--mute:#66757b;--line:#d9dfe1;--g:#2e9e5b;--y:#f0ad1b;--r:#e5484d;--brand:#0f4c3a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1416;--card:#182023;--ink:#eaf0f1;--mute:#95a5aa;--line:#273236}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Segoe UI",Tahoma,-apple-system,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer}
+header{background:var(--brand);color:#fff;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:5}
+header .t{flex:1;min-width:0}
+header b{display:block;font-size:16px}
+header small{font-size:12px;opacity:.85}
+header button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:8px;padding:8px 10px;font-size:13px}
+#stat{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:9px;background:rgba(255,255,255,.2)}
+#stat.warn{background:var(--y);color:#3d2c00}
+main{padding:14px;max-width:640px;margin:0 auto}
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.ringw{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 4px}
+.k{background:var(--card);border-radius:10px;padding:12px;border:1px solid var(--line)}
+.k small{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+.k b{font-size:21px;font-weight:600}
+.k em{display:block;font-style:normal;font-size:12px;color:var(--mute);margin-top:2px}
+.row{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px}
+.l1{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:9px}
+.l1 .n{font-weight:600}
+.l1 .s{color:var(--mute);direction:ltr}
+.l2{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.bar{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%}
+.pc{min-width:42px;text-align:left;font-weight:600;font-size:14px}
+.chips{display:flex;gap:4px}
+.chip{flex:1;min-width:0;border:0;border-radius:7px;padding:6px 2px;font-size:12px;text-align:center;color:#fff}
+.chip.g{background:var(--g)}.chip.y{background:var(--y);color:#3d2c00}.chip.r{background:var(--r)}
+.big .chip{padding:13px 2px;font-size:13px}
+.hint{font-size:12px;color:var(--mute);margin:0 2px 10px}
+.empty{text-align:center;color:var(--mute);padding:40px 0}
+.lg{max-width:360px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 70px) 22px 30px}
+.lg h1{font-size:26px;color:var(--brand);margin-bottom:6px}
+@media(prefers-color-scheme:dark){.lg h1{color:#6fd1a8}}
+.lg p{color:var(--mute);font-size:14px;margin-bottom:22px}
+.lg input{width:100%;font:inherit;font-size:16px;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-bottom:10px}
+.lg button{width:100%;padding:13px;border:0;border-radius:10px;background:var(--brand);color:#fff;font-size:16px}
+.lg button:disabled{opacity:.6}
+#err{color:var(--r);font-size:13px;margin-top:10px;min-height:18px}
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;z-index:10}
+.sh{background:var(--card);width:100%;max-width:640px;margin:0 auto;border-radius:16px 16px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px)}
+.sh h3{font-size:17px;margin-bottom:2px}
+.sh .sub{color:var(--mute);font-size:13px;margin-bottom:14px}
+.grp{margin-bottom:12px}
+.grp b{display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:6px}
+.grp b:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.grp span{display:inline-block;background:var(--bg);border-radius:7px;padding:5px 10px;margin:0 0 4px 4px;font-size:13px}
+.sh .x{width:100%;margin-top:6px;padding:11px;border:0;border-radius:10px;background:var(--bg);color:var(--ink)}
+.sp{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.sp div{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px;font-weight:600}
+.sp small{display:block;color:var(--mute);font-size:11px;font-weight:400}
+</style>
+</head>
+<body>
+<div id="login" class="lg" hidden>
+  <h1>متابعة القناطر</h1>
+  <p>سجّل الدخول بالحساب الذي أنشأه لك المسؤول.</p>
+  <input id="u" placeholder="اسم المستخدم" autocomplete="username" autocapitalize="none" autocorrect="off">
+  <input id="p" type="password" placeholder="كلمة المرور" autocomplete="current-password">
+  <button id="go" onclick="login()">دخول</button>
+  <div id="err"></div>
+</div>
+<div id="app" hidden>
+  <header>
+    <div class="t"><b>متابعة القناطر</b><small id="who"></small><small id="stat"></small></div>
+    <button onclick="sync()" aria-label="تحديث">تحديث</button>
+    <button onclick="logout()">خروج</button>
+  </header>
+  <main id="main"></main>
+</div>
+<div id="sheet" hidden onclick="if(event.target===this)closeSheet()"><div class="sh" id="shc"></div></div>
+
+<script>
+// ضع هنا رابط تطبيق الويب من Apps Script بعد نشره
+const API='ضع_رابط_APPS_SCRIPT_هنا';
+
+const STG={b:['التعميه','الأساس','الجدران','السقف'],p:['الأساس','التركيب','التغليف']};
+const CL=['r','y','g'], LB=['غير منجز','قيد الإنجاز','منجز'], COL=['#e5484d','#f0ad1b','#2e9e5b'];
+const ROLE={admin:'مسؤول',entry:'مدخل بيانات',viewer:'مشاهد'};
+const $=s=>document.querySelector(s);
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const A=v=>JSON.stringify(v).replace(/"/g,'&quot;');
+let sess=rd('sess'), data=rd('data'), queue=rd('queue')||[], busy=false, online=navigator.onLine;
+
+async function call(body){
+  const r=await fetch(API,{method:'POST',body:JSON.stringify(body)});
+  return r.json();
+}
+
+async function login(){
+  const u=$('#u').value.trim(), p=$('#p').value;
+  $('#err').textContent='';
+  if(!u||!p) return;
+  $('#go').disabled=true;
+  try{
+    const r=await call({action:'login',u:u,p:p});
+    if(r.ok){ sess={token:r.token,role:r.role,name:r.name}; wr('sess',sess); data=null; start(); }
+    else $('#err').textContent='اسم المستخدم أو كلمة المرور غير صحيحة.';
+  }catch(e){ $('#err').textContent='تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.'; }
+  $('#go').disabled=false;
+}
+
+function logout(force){
+  if(force!==true && queue.length && !confirm('توجد تغييرات لم تُرسل بعد وستضيع. هل تريد الخروج؟')) return;
+  localStorage.removeItem('sess'); localStorage.removeItem('data'); localStorage.removeItem('queue');
+  sess=null; data=null; queue=[]; start();
+}
+
+async function sync(){
+  if(!sess||busy) return;
+  busy=true;
+  try{
+    if(queue.length){
+      const sent=queue.slice();
+      const r=await call({action:'save',token:sess.token,changes:sent});
+      if(r.error==='auth') return logout(true);
+      if(!r.ok) throw 0;
+      queue=queue.slice(sent.length); wr('queue',queue);
+    }
+    const d=await call({action:'data',token:sess.token});
+    if(d.error==='auth') return logout(true);
+    if(!d.ok) throw 0;
+    data=d; wr('data',d); online=true;
+  }catch(e){ online=false; }
+  finally{ busy=false; }
+  render();
+  if(online&&queue.length) setTimeout(sync,500);
+}
+
+function stagesOf(c){
+  const s=c.s.slice();
+  queue.forEach(q=>{ if(q.id==c.id) s[q.k]=q.v; });
+  return s;
+}
+
+function tick(id,k,ev){
+  if(ev) ev.stopPropagation();
+  const c=data.culverts.find(x=>x.id==id);
+  const v=(stagesOf(c)[k]+1)%3;
+  queue.push({id:id,k:k,v:v,t:Date.now()});
+  wr('queue',queue); render(); sync();
+}
+
+function ring(p){
+  const r=64,C=2*Math.PI*r;
+  return '<svg width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="نسبة الإنجاز الكلية '+p+'%">'
+   +'<circle cx="88" cy="88" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="16"/>'
+   +'<circle cx="88" cy="88" r="'+r+'" fill="none" stroke="#2e9e5b" stroke-width="16" stroke-linecap="round" stroke-dasharray="'+(C*p/100)+' '+C+'" transform="rotate(-90 88 88)"/>'
+   +'<text x="88" y="98" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">'+p+'%</text></svg>';
+}
+
+function nameOf(c){ return (c.type==='b'?'صندوقية':'أنبوبية')+' - '+c.o+' '+(c.o==1?'فتحة':'فتحات'); }
+
+function rowHtml(c,i){
+  const ro=sess.role, edit=ro!=='viewer', s=stagesOf(c), hasP=c.p!=null;
+  let h='<div class="row'+(hasP?'':' big')+'" onclick="det('+A(c.id)+')">'
+   +'<div class="l1"><span class="n">'+(i+1)+' · قنطرة '+esc(c.id)+'</span><span class="s">'+esc(c.st)+'</span><span>'+esc(nameOf(c))+'</span></div>';
+  if(hasP){
+    const col=c.p>=100?COL[2]:c.p<=0?COL[0]:COL[1];
+    h+='<div class="l2"><div class="bar"><i style="width:'+Math.max(c.p,3)+'%;background:'+col+'"></i></div><span class="pc">'+c.p+'%</span></div>';
+  }
+  h+='<div class="chips">'+s.map((v,k)=>{
+    const t=(v==2?'✓ ':v==1?'◐ ':'')+STG[c.type][k];
+    return edit?'<button class="chip '+CL[v]+'" onclick="tick('+A(c.id)+','+k+',event)">'+t+'</button>'
+               :'<span class="chip '+CL[v]+'">'+t+'</span>';
+  }).join('')+'</div></div>';
+  return h;
+}
+
+function det(id){
+  const c=data.culverts.find(x=>x.id==id), s=stagesOf(c);
+  const SP=['العرض الداخلي','الارتفاع الداخلي','سماكة الجدران','سماكة الأساس','سماكة السقف'];
+  const spec=c.d?'<div class="sp">'+SP.map((l,i)=>c.d[i]?'<div><small>'+l+'</small>'+esc(c.d[i])+'</div>':'').join('')+'</div>':'';
+  const g=[2,1,0].map(v=>{
+    const items=STG[c.type].filter((_,k)=>s[k]==v);
+    return items.length?'<div class="grp" style="--c:'+COL[v]+'"><b>'+LB[v]+'</b>'+items.map(x=>'<span>'+x+'</span>').join('')+'</div>':'';
+  }).join('');
+  $('#shc').innerHTML='<h3>قنطرة '+esc(c.id)+'</h3><div class="sub">'+esc(nameOf(c))+' · محطة '+esc(c.st)+(c.p!=null?' · الإنجاز '+c.p+'%':'')+'</div>'+spec+g+'<button class="x" onclick="closeSheet()">إغلاق</button>';
+  $('#sheet').hidden=false;
+}
+function closeSheet(){ $('#sheet').hidden=true; }
+
+function render(){
+  if(!sess) return;
+  $('#who').textContent=sess.name+' · '+(ROLE[sess.role]||'');
+  const q=queue.length, st=$('#stat');
+  st.textContent=q?'بانتظار الإرسال: '+q:(online?'محدّث':'بدون اتصال');
+  st.className=(q||!online)?'warn':'';
+  if(!data){ $('#main').innerHTML='<p class="empty">جارٍ تحميل البيانات…</p>'; return; }
+  let h='';
+  const m=data.sum;
+  if(m){
+    h+='<div class="dash"><div class="ringw">'+ring(m.p)+'</div>'
+     +'<div class="k"><small>نسبة الإنجاز الكلية</small><b>'+m.p+'%</b></div>'
+     +'<div class="k"><small>القناطر المنجزة بالكامل</small><b>'+m.done+' من '+m.total+'</b></div>'
+     +'<div class="k"><small>القناطر الصندوقية</small><b>'+m.box.n+' قناطر</b><em>نسبة الإنجاز '+m.box.p+'%</em></div>'
+     +'<div class="k"><small>القناطر الأنبوبية</small><b>'+m.pipe.n+' قناطر</b><em>نسبة الإنجاز '+m.pipe.p+'%</em></div></div>';
+  }else if(sess.role!=='viewer'){
+    h+='<p class="hint">اضغط على المرحلة لتغيير حالتها: مرة = قيد الإنجاز، مرتان = منجز، ثلاث = إلغاء.</p>';
+  }
+  h+=data.culverts.length?data.culverts.map(rowHtml).join(''):'<p class="empty">لا توجد قناطر بعد.</p>';
+  const y=window.scrollY;
+  $('#main').innerHTML=h;
+  window.scrollTo(0,y);
+}
+
+function start(){
+  $('#login').hidden=!!sess; $('#app').hidden=!sess;
+  if(sess){ render(); sync(); }
+}
+
+$('#p').addEventListener('keydown',e=>{ if(e.key==='Enter') login(); });
+window.addEventListener('online',()=>{ online=true; sync(); });
+window.addEventListener('offline',()=>{ online=false; render(); });
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(); });
+setInterval(()=>{ if(!document.hidden) sync(); },60000);
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+start();
+</script>
+</body>
+</html>
